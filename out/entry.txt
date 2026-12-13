@@ -1,0 +1,1 @@
+I didn't overengineer it, I future-proofed it: the world might say hello back, and no print statement should face that without a rollback plan.

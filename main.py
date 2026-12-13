@@ -1,11 +1,13 @@
 """Entry for make.fun bounty: Funniest One-Line Excuse.
 
-A 400-line excuse to print hello world.
+A 400-line excuse to print hello world. Writes the one-line excuse
+(byte-identical, CRLF) to $MAKEFUN_OUTPUT_DIR/entry.txt.
 """
 
 import os
+from pathlib import Path
 
-OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+OUTPUT_DIR = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 
 EXCUSE = (
     "I didn't overengineer it, I future-proofed it: the world might say "
@@ -15,8 +17,8 @@ EXCUSE = (
 
 
 def main() -> None:
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(os.path.join(OUTPUT_DIR, "entry.txt"), "w", encoding="utf-8") as f:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    with open(OUTPUT_DIR / "entry.txt", "w", encoding="utf-8") as f:
         f.write(EXCUSE + "\n")
 
 
